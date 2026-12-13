@@ -257,7 +257,7 @@ def build_home(overall: list[dict[str, str]], pivot: list[dict[str, str]], winne
   <section class=\"hero editorial-wrap\" aria-labelledby=\"page-title\">
     <p class=\"kicker\">A reproducible evidence archive</p>
     <h1 id=\"page-title\">PDF-to-Markdown Evaluation</h1>
-    <p class=\"abstract\">This benchmark measures downstream usefulness across 9 real-world PDFs and 100 questions per document, for 900 retrieval-QA evaluations across 5 parsers. It combines BM25 retrieval with rubric scoring to make parser quality auditable beyond visual fidelity.</p>
+    <p class=\"abstract\">This benchmark measures downstream usefulness across 9 real-world PDFs (100 questions each; 900 questions × 5 parsers = 4,500 judged answers). It combines BM25 retrieval with rubric scoring to make parser quality auditable beyond visual fidelity.</p>
     {nav_links()}
     <div class=\"hero-facts\"><span><strong>9</strong> documents</span><span><strong>{total_q}</strong> questions</span><span><strong>5</strong> parsers</span><span><strong>100</strong> questions per cell</span></div>
   </section>
