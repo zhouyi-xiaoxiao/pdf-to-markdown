@@ -2,126 +2,191 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>PDF-to-Markdown Evaluation</title>
   <link rel="stylesheet" href="./assets/style.css"/>
-  <script defer src="./assets/app.js"></script>
-<link rel="canonical" href="https://zhouyi-xiaoxiao.github.io/pdf-to-markdown/">
-<meta name="description" content="Reproducible PDF-to-Markdown parser benchmarks with retrieval question answering and published reports.">
-<meta property="og:type" content="website"><meta property="og:title" content="PDF-to-Markdown Evaluation"><meta property="og:description" content="Reproducible PDF-to-Markdown parser benchmarks with retrieval question answering and published reports."><meta property="og:url" content="https://zhouyi-xiaoxiao.github.io/pdf-to-markdown/"><meta property="og:site_name" content="PDF-to-Markdown Evaluation"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="PDF-to-Markdown Evaluation"><meta name="twitter:description" content="Reproducible PDF-to-Markdown parser benchmarks with retrieval question answering and published reports."><script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "PDF-to-Markdown Evaluation", "description": "Reproducible PDF-to-Markdown parser benchmarks with retrieval question answering and published reports.", "url": "https://zhouyi-xiaoxiao.github.io/pdf-to-markdown/", "author": {"@type": "Person", "@id": "https://zhouyixiaoxiao.com/#person", "name": "Zhouyi Xiaoxiao", "alternateName": ["Xiaoxiao Zhouyi", "周易潇潇"], "url": "https://zhouyixiaoxiao.com/", "jobTitle": "PhD Researcher & R&D Scientist (AI)", "affiliation": {"@type": "Organization", "name": "University of Bristol", "url": "https://www.bristol.ac.uk/"}, "sameAs": ["https://github.com/zhouyi-xiaoxiao", "https://www.linkedin.com/in/zhouyixiaoxiao/", "https://x.com/xiaoxiaozhouyi", "https://research-information.bris.ac.uk/en/persons/xiaoxiao-zhouyi/", "https://zhouyixiaoxiao.com/"]}}</script>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml"/>
+  <link rel="canonical" href="https://zhouyi-xiaoxiao.github.io/pdf-to-markdown/"/>
+  <meta name="description" content="Reproducible PDF-to-Markdown parser benchmarks using retrieval question answering and rubric scoring."/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:title" content="PDF-to-Markdown Evaluation"/>
+  <meta property="og:description" content="Reproducible PDF-to-Markdown parser benchmarks using retrieval question answering and rubric scoring."/>
+  <meta property="og:url" content="https://zhouyi-xiaoxiao.github.io/pdf-to-markdown/"/>
+  <meta property="og:site_name" content="PDF-to-Markdown Evaluation"/>
+  <meta name="twitter:card" content="summary"/>
+  <meta name="twitter:title" content="PDF-to-Markdown Evaluation"/>
+  <meta name="twitter:description" content="Reproducible PDF-to-Markdown parser benchmarks using retrieval question answering and rubric scoring."/>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"PDF-to-Markdown Evaluation","description":"Reproducible PDF-to-Markdown parser benchmarks using retrieval question answering and rubric scoring.","url":"https://zhouyi-xiaoxiao.github.io/pdf-to-markdown/","codeRepository":"https://github.com/jiyouhai/pdf-to-markdown","author":{"@type":"Person","@id":"https://zhouyixiaoxiao.com/#person","name":"Zhouyi Xiaoxiao","alternateName":["Xiaoxiao Zhouyi","周易潇潇"],"url":"https://zhouyixiaoxiao.com/","sameAs":["https://github.com/zhouyi-xiaoxiao","https://www.linkedin.com/in/zhouyixiaoxiao/","https://x.com/xiaoxiaozhouyi","https://research-information.bris.ac.uk/en/persons/xiaoxiao-zhouyi/","https://zhouyixiaoxiao.com/"]}}</script>
 </head>
 <body>
-<header class="site-header"><a href="./index.html">PDF→MD Evaluation</a></header>
-
-<main class="container">
-  <section class="hero">
-    <h1>PDF→Markdown Evaluation</h1>
-    <p class="sub">9 PDFs · 900 questions · Multiple parsers (Mathpix / TextIn / Reducto / Marker / Internal)</p>
-    <div class="cta">
-      <a class="btn" href="./pdfs/evaluation-report.pdf" target="_blank" rel="noopener">📘 Read the Report</a>
-      <a class="btn ghost" href="https://github.com/jiyouhai/pdf-to-markdown" target="_blank" rel="noopener">⭐ GitHub</a>
-    </div>
-    <p class="meta">Last updated: 2025-08-12 22:39 UTC</p>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="wordmark" href="./index.html">PDF-to-Markdown <span>Evaluation</span></a>
+    <span class="header-note">Research archive · v1.0</span>
+  </div>
+</header>
+<main>
+  <div class="status-strip"><span>BENCHMARK SNAPSHOT · AUGUST 2025 · SITE REBUILT DEC 2026</span></div>
+  <section class="hero editorial-wrap" aria-labelledby="page-title">
+    <p class="kicker">A reproducible evidence archive</p>
+    <h1 id="page-title">PDF-to-Markdown Evaluation</h1>
+    <p class="abstract">This benchmark measures downstream usefulness across 9 real-world PDFs and 100 questions per document, for 900 retrieval-QA evaluations across 5 parsers. It combines BM25 retrieval with rubric scoring to make parser quality auditable beyond visual fidelity.</p>
+    <nav class="text-links" aria-label="Publication links">
+  <a href="./report.pdf">Full Report (PDF)</a>
+  <a href="https://github.com/jiyouhai/pdf-to-markdown" target="_blank" rel="noopener">GitHub Repository</a>
+  <a href="#methodology">Methodology</a>
+  <a href="#datasets">Datasets</a>
+  <a href="https://zhouyixiaoxiao.com/" target="_blank" rel="noopener">Zhouyi Xiaoxiao ↗</a>
+</nav>
+    <div class="hero-facts"><span><strong>9</strong> documents</span><span><strong>900</strong> questions</span><span><strong>5</strong> parsers</span><span><strong>100</strong> questions per cell</span></div>
   </section>
 
-  <section class="card">
-    <div class="split">
-      <div>
-        <h2>Datasets <span class="muted">(9)</span></h2>
-      </div>
-      <div>
-        <input id="search" class="search" type="search" placeholder="Search by doc id…"/>
-      </div>
-    </div>
-    <div id="grid" class="grid">
-      
-      <a class="card card-link" href="./datasets/23-0323_ego_stx4500_stx4500-fc_stringtrimmer_manual_en.html">
-        <div class="card-title">23-0323_ego_stx4500_stx4500-fc_stringtrimmer_manual_en</div>
-        <div class="card-body">
-          <div class="pill">PDF</div>
-          <div class="pill">100 Qs</div>
-        </div>
-      </a>
-    
-      <a class="card card-link" href="./datasets/FEIER.html">
-        <div class="card-title">FEIER</div>
-        <div class="card-body">
-          <div class="pill">PDF</div>
-          <div class="pill">100 Qs</div>
-        </div>
-      </a>
-    
-      <a class="card card-link" href="./datasets/Hanwha_Integration_Guide.html">
-        <div class="card-title">Hanwha_Integration_Guide</div>
-        <div class="card-body">
-          <div class="pill">PDF</div>
-          <div class="pill">100 Qs</div>
-        </div>
-      </a>
-    
-      <a class="card card-link" href="./datasets/SSA1200_EGO_SNOW-SHOVEL-ATTACHMENT_22-0519_EXPLOSION-DIAGRAM_VERSION-A.html">
-        <div class="card-title">SSA1200_EGO_SNOW-SHOVEL-ATTACHMENT_22-0519_EXPLOSION-DIAGRAM_VERSION-A</div>
-        <div class="card-body">
-          <div class="pill">PDF</div>
-          <div class="pill">100 Qs</div>
-        </div>
-      </a>
-    
-      <a class="card card-link" href="./datasets/TP-MVD8MV2-rotated.html">
-        <div class="card-title">TP-MVD8MV2-rotated</div>
-        <div class="card-body">
-          <div class="pill">PDF</div>
-          <div class="pill">100 Qs</div>
-        </div>
-      </a>
-    
-      <a class="card card-link" href="./datasets/ego_accessory_compatibility_matrix.html">
-        <div class="card-title">ego_accessory_compatibility_matrix</div>
-        <div class="card-body">
-          <div class="pill">PDF</div>
-          <div class="pill">100 Qs</div>
-        </div>
-      </a>
-    
-      <a class="card card-link" href="./datasets/feier_start_100_manual.html">
-        <div class="card-title">feier_start_100_manual</div>
-        <div class="card-body">
-          <div class="pill">PDF</div>
-          <div class="pill">100 Qs</div>
-        </div>
-      </a>
-    
-      <a class="card card-link" href="./datasets/ihealth_bg5.html">
-        <div class="card-title">ihealth_bg5</div>
-        <div class="card-body">
-          <div class="pill">PDF</div>
-          <div class="pill">100 Qs</div>
-        </div>
-      </a>
-    
-      <a class="card card-link" href="./datasets/zt4200s_ego_zero-turn-riding-mower_version-a.html">
-        <div class="card-title">zt4200s_ego_zero-turn-riding-mower_version-a</div>
-        <div class="card-body">
-          <div class="pill">PDF</div>
-          <div class="pill">100 Qs</div>
-        </div>
-      </a>
-    
-    </div>
+  <section class="section editorial-wrap" id="results" aria-labelledby="results-title">
+    <div class="section-heading"><div><p class="kicker">01 · Primary results</p><h2 id="results-title">Overall parser leaderboard</h2></div><p class="section-dek">Mean accuracy leads the reading. Overconfidence records wrong assertions when a system does not abstain.</p></div>
+    <div class="table-scroll" tabindex="0" aria-label="Scrollable overall parser leaderboard">
+<table class="results-table leaderboard">
+  <caption class="sr-only">Overall parser leaderboard from the August 2025 benchmark run</caption>
+  <thead><tr><th scope="col">Parser</th><th scope="col">Mean accuracy <span class="th-note">exact</span></th><th scope="col">Overconfidence <span class="th-note">exact</span></th><th scope="col">Document wins</th><th scope="col">Evaluations</th></tr></thead>
+  <tbody><tr>
+  <th scope="row"><span class="rank">01</span><span class="parser-name">TextIn</span><span class="badge">August 2025 snapshot</span></th>
+  <td><div class="metric-bar"><span style="width:57.8%"></span></div><strong class="metric-value">0.578</strong><small>57.8%</small></td>
+  <td><strong>0.379</strong><small>37.9%</small></td>
+  <td>2 / 9</td>
+  <td><span class="mono">n = 900</span></td>
+</tr><tr>
+  <th scope="row"><span class="rank">02</span><span class="parser-name">Mathpix (md_mathpix)</span><span class="badge">August 2025 snapshot</span></th>
+  <td><div class="metric-bar"><span style="width:56.8%"></span></div><strong class="metric-value">0.568</strong><small>56.8%</small></td>
+  <td><strong>0.373</strong><small>37.3%</small></td>
+  <td>2 / 9</td>
+  <td><span class="mono">n = 900</span></td>
+</tr><tr>
+  <th scope="row"><span class="rank">03</span><span class="parser-name">Marker (md_marker)</span><span class="badge">August 2025 snapshot</span></th>
+  <td><div class="metric-bar"><span style="width:56.4%"></span></div><strong class="metric-value">0.564</strong><small>56.4%</small></td>
+  <td><strong>0.372</strong><small>37.2%</small></td>
+  <td>2 / 9</td>
+  <td><span class="mono">n = 900</span></td>
+</tr><tr>
+  <th scope="row"><span class="rank">04</span><span class="parser-name">Reducto</span><span class="badge">August 2025 snapshot</span></th>
+  <td><div class="metric-bar"><span style="width:54.3%"></span></div><strong class="metric-value">0.543</strong><small>54.3%</small></td>
+  <td><strong>0.389</strong><small>38.9%</small></td>
+  <td>1 / 9</td>
+  <td><span class="mono">n = 900</span></td>
+</tr><tr>
+  <th scope="row"><span class="rank">05</span><span class="parser-name">Internal tool</span><span class="badge badge-red">proprietary · non-reproducible</span></th>
+  <td><div class="metric-bar"><span style="width:45.4%"></span></div><strong class="metric-value">0.454</strong><small>45.4%</small></td>
+  <td><strong>0.392</strong><small>39.2%</small></td>
+  <td>2 / 9</td>
+  <td><span class="mono">n = 900</span></td>
+</tr></tbody>
+</table>
+</div>
+<p class="table-note"><span class="badge badge-red">Internal tool</span> is the proprietary implementation and cannot be independently reproduced. Cloud and open-source parser versions are the versions recorded for the August 2025 benchmark snapshot.</p>
   </section>
 
-  <section class="card">
-    <h2>How this works</h2>
-    <ol class="steps">
-      <li>Convert each PDF with multiple parsers → store Markdown under <code>docs/md/&lt;parser&gt;/&lt;doc_id&gt;/</code></li>
-      <li>100 PDF-specific questions per doc → <code>questions/&lt;doc_id&gt;/questions.jsonl</code> (mirrored to site)</li>
-      <li>Run RAG pipelines → write answers to <code>runs/&lt;parser&gt;/&lt;doc_id&gt;/answers.jsonl</code></li>
-      <li>Use an LLM evaluator (or exact-match) against the original PDF to score</li>
-    </ol>
+  <section class="section editorial-wrap" id="matrix" aria-labelledby="matrix-title">
+    <div class="section-heading"><div><p class="kicker">02 · Document-level view</p><h2 id="matrix-title">Parser × document matrix</h2></div><p class="section-dek">Every cell is an exact pass rate for 100 questions. Select a parser or search a title to trace the result to its dataset page.</p></div>
+    <div class="matrix-controls">
+  <div class="field"><label for="matrix-search">Filter documents</label><input id="matrix-search" type="search" placeholder="Search title or document ID" autocomplete="off"/></div>
+  <div class="field"><label for="parser-filter">Show parser</label><select id="parser-filter"><option value="all">All parsers</option><option value="textin">TextIn</option><option value="md_mathpix">Mathpix (md_mathpix)</option><option value="md_marker">Marker (md_marker)</option><option value="Reducto">Reducto</option><option value="own tool">Internal tool</option></select></div>
+</div>
+<div class="table-scroll matrix-scroll" tabindex="0" aria-label="Scrollable parser and document matrix">
+<table class="results-table matrix">
+  <caption class="sr-only">Accuracy by document and parser. Each cell contains 100 question evaluations.</caption>
+  <thead><tr><th scope="col">Document</th><th scope="col" data-parser="textin">TextIn</th><th scope="col" data-parser="md_mathpix">Mathpix</th><th scope="col" data-parser="md_marker">Marker</th><th scope="col" data-parser="Reducto">Reducto</th><th scope="col" data-parser="own tool">Internal tool</th></tr></thead>
+  <tbody id="matrix-body"><tr data-doc-search="23-0323_ego_stx4500_stx4500-fc_stringtrimmer_manual_en ego stx4500 string trimmer manual">
+  <th scope="row"><a href="./datasets/23-0323_ego_stx4500_stx4500-fc_stringtrimmer_manual_en.html"><span>EGO STX4500 string trimmer manual</span><code>23-0323_ego_stx4500_stx4500-fc_stringtrimmer_manual_en</code></a><small>Winner · Marker</small></th>
+  <td class="" data-parser="textin" data-label="TextIn" aria-label="TextIn accuracy 60.0%, overconfidence 34.0%, 100 questions"><strong>0.60</strong><span class="cell-percent">60.0%</span><span class="cell-n">n = 100</span></td><td class="" data-parser="md_mathpix" data-label="Mathpix" aria-label="Mathpix (md_mathpix) accuracy 61.0%, overconfidence 32.0%, 100 questions"><strong>0.61</strong><span class="cell-percent">61.0%</span><span class="cell-n">n = 100</span></td><td class="winner" data-parser="md_marker" data-label="Marker" aria-label="Marker (md_marker) accuracy 63.0%, overconfidence 35.0%, 100 questions"><strong>0.63</strong><span class="cell-percent">63.0%</span><span class="cell-n">n = 100</span></td><td class="" data-parser="Reducto" data-label="Reducto" aria-label="Reducto accuracy 57.0%, overconfidence 33.0%, 100 questions"><strong>0.57</strong><span class="cell-percent">57.0%</span><span class="cell-n">n = 100</span></td><td class="" data-parser="own tool" data-label="Internal tool" aria-label="Internal tool accuracy 59.0%, overconfidence 35.0%, 100 questions"><strong>0.59</strong><span class="cell-percent">59.0%</span><span class="cell-n">n = 100</span></td>
+</tr><tr data-doc-search="feier feier product manual">
+  <th scope="row"><a href="./datasets/FEIER.html"><span>FEIER product manual</span><code>FEIER</code></a><small>Winner · Reducto</small></th>
+  <td class="" data-parser="textin" data-label="TextIn" aria-label="TextIn accuracy 49.0%, overconfidence 50.0%, 100 questions"><strong>0.49</strong><span class="cell-percent">49.0%</span><span class="cell-n">n = 100</span></td><td class="" data-parser="md_mathpix" data-label="Mathpix" aria-label="Mathpix (md_mathpix) accuracy 30.0%, overconfidence 57.0%, 100 questions"><strong>0.30</strong><span class="cell-percent">30.0%</span><span class="cell-n">n = 100</span></td><td class="" data-parser="md_marker" data-label="Marker" aria-label="Marker (md_marker) accuracy 49.0%, overconfidence 50.0%, 100 questions"><strong>0.49</strong><span class="cell-percent">49.0%</span><span class="cell-n">n = 100</span></td><td class="winner" data-parser="Reducto" data-label="Reducto" aria-label="Reducto accuracy 50.0%, overconfidence 50.0%, 100 questions"><strong>0.50</strong><span class="cell-percent">50.0%</span><span class="cell-n">n = 100</span></td><td class="" data-parser="own tool" data-label="Internal tool" aria-label="Internal tool accuracy 40.0%, overconfidence 52.0%, 100 questions"><strong>0.40</strong><span class="cell-percent">40.0%</span><span class="cell-n">n = 100</span></td>
+</tr><tr data-doc-search="hanwha_integration_guide hanwha integration guide">
+  <th scope="row"><a href="./datasets/Hanwha_Integration_Guide.html"><span>Hanwha integration guide</span><code>Hanwha_Integration_Guide</code></a><small>Winner · Mathpix</small></th>
+  <td class="" data-parser="textin" data-label="TextIn" aria-label="TextIn accuracy 61.0%, overconfidence 38.0%, 100 questions"><strong>0.61</strong><span class="cell-percent">61.0%</span><span class="cell-n">n = 100</span></td><td class="winner" data-parser="md_mathpix" data-label="Mathpix" aria-label="Mathpix (md_mathpix) accuracy 69.0%, overconfidence 30.0%, 100 questions"><strong>0.69</strong><span class="cell-percent">69.0%</span><span class="cell-n">n = 100</span></td><td class="" data-parser="md_marker" data-label="Marker" aria-label="Marker (md_marker) accuracy 48.0%, overconfidence 38.0%, 100 questions"><strong>0.48</strong><span class="cell-percent">48.0%</span><span class="cell-n">n = 100</span></td><td class="" data-parser="Reducto" data-label="Reducto" aria-label="Reducto accuracy 65.0%, overconfidence 35.0%, 100 questions"><strong>0.65</strong><span class="cell-percent">65.0%</span><span class="cell-n">n = 100</span></td><td class="" data-parser="own tool" data-label="Internal tool" aria-label="Internal tool accuracy 29.0%, overconfidence 33.0%, 100 questions"><strong>0.29</strong><span class="cell-percent">29.0%</span><span class="cell-n">n = 100</span></td>
+</tr><tr data-doc-search="ssa1200_ego_snow-shovel-attachment_22-0519_explosion-diagram_version-a ego snow-shovel attachment explosion diagram">
+  <th scope="row"><a href="./datasets/SSA1200_EGO_SNOW-SHOVEL-ATTACHMENT_22-0519_EXPLOSION-DIAGRAM_VERSION-A.html"><span>EGO snow-shovel attachment explosion diagram</span><code>SSA1200_EGO_SNOW-SHOVEL-ATTACHMENT_22-0519_EXPLOSION-DIAGRAM_VERSION-A</code></a><small>Winner · Internal tool</small></th>
+  <td class="" data-parser="textin" data-label="TextIn" aria-label="TextIn accuracy 93.0%, overconfidence 7.0%, 100 questions"><strong>0.93</strong><span class="cell-percent">93.0%</span><span class="cell-n">n = 100</span></td><td class="" data-parser="md_mathpix" data-label="Mathpix" aria-label="Mathpix (md_mathpix) accuracy 94.0%, overconfidence 6.0%, 100 questions"><strong>0.94</strong><span class="cell-percent">94.0%</span><span class="cell-n">n = 100</span></td><td class="" data-parser="md_marker" data-label="Marker" aria-label="Marker (md_marker) accuracy 94.0%, overconfidence 6.0%, 100 questions"><strong>0.94</strong><span class="cell-percent">94.0%</span><span class="cell-n">n = 100</span></td><td class="" data-parser="Reducto" data-label="Reducto" aria-label="Reducto accuracy 94.0%, overconfidence 6.0%, 100 questions"><strong>0.94</strong><span class="cell-percent">94.0%</span><span class="cell-n">n = 100</span></td><td class="winner" data-parser="own tool" data-label="Internal tool" aria-label="Internal tool accuracy 95.0%, overconfidence 5.0%, 100 questions"><strong>0.95</strong><span class="cell-percent">95.0%</span><span class="cell-n">n = 100</span></td>
+</tr><tr data-doc-search="tp-mvd8mv2-rotated tp-mvd8mv2 technical manual">
+  <th scope="row"><a href="./datasets/TP-MVD8MV2-rotated.html"><span>TP-MVD8MV2 technical manual</span><code>TP-MVD8MV2-rotated</code></a><small>Winner · Internal tool</small></th>
+  <td class="" data-parser="textin" data-label="TextIn" aria-label="TextIn accuracy 80.0%, overconfidence 20.0%, 100 questions"><strong>0.80</strong><span class="cell-percent">80.0%</span><span class="cell-n">n = 100</span></td><td class="" data-parser="md_mathpix" data-label="Mathpix" aria-label="Mathpix (md_mathpix) accuracy 75.0%, overconfidence 20.0%, 100 questions"><strong>0.75</strong><span class="cell-percent">75.0%</span><span class="cell-n">n = 100</span></td><td class="" data-parser="md_marker" data-label="Marker" aria-label="Marker (md_marker) accuracy 79.0%, overconfidence 16.0%, 100 questions"><strong>0.79</strong><span class="cell-percent">79.0%</span><span class="cell-n">n = 100</span></td><td class="" data-parser="Reducto" data-label="Reducto" aria-label="Reducto accuracy 80.0%, overconfidence 20.0%, 100 questions"><strong>0.80</strong><span class="cell-percent">80.0%</span><span class="cell-n">n = 100</span></td><td class="winner" data-parser="own tool" data-label="Internal tool" aria-label="Internal tool accuracy 81.0%, overconfidence 19.0%, 100 questions"><strong>0.81</strong><span class="cell-percent">81.0%</span><span class="cell-n">n = 100</span></td>
+</tr><tr data-doc-search="ego_accessory_compatibility_matrix ego accessory compatibility matrix">
+  <th scope="row"><a href="./datasets/ego_accessory_compatibility_matrix.html"><span>EGO accessory compatibility matrix</span><code>ego_accessory_compatibility_matrix</code></a><small>Winner · Mathpix</small></th>
+  <td class="" data-parser="textin" data-label="TextIn" aria-label="TextIn accuracy 59.0%, overconfidence 26.0%, 100 questions"><strong>0.59</strong><span class="cell-percent">59.0%</span><span class="cell-n">n = 100</span></td><td class="winner" data-parser="md_mathpix" data-label="Mathpix" aria-label="Mathpix (md_mathpix) accuracy 68.0%, overconfidence 23.0%, 100 questions"><strong>0.68</strong><span class="cell-percent">68.0%</span><span class="cell-n">n = 100</span></td><td class="" data-parser="md_marker" data-label="Marker" aria-label="Marker (md_marker) accuracy 61.0%, overconfidence 22.0%, 100 questions"><strong>0.61</strong><span class="cell-percent">61.0%</span><span class="cell-n">n = 100</span></td><td class="" data-parser="Reducto" data-label="Reducto" aria-label="Reducto accuracy 39.0%, overconfidence 24.0%, 100 questions"><strong>0.39</strong><span class="cell-percent">39.0%</span><span class="cell-n">n = 100</span></td><td class="" data-parser="own tool" data-label="Internal tool" aria-label="Internal tool accuracy 55.0%, overconfidence 16.0%, 100 questions"><strong>0.55</strong><span class="cell-percent">55.0%</span><span class="cell-n">n = 100</span></td>
+</tr><tr data-doc-search="feier_start_100_manual feier start 100 manual">
+  <th scope="row"><a href="./datasets/feier_start_100_manual.html"><span>FEIER Start 100 manual</span><code>feier_start_100_manual</code></a><small>Winner · Marker</small></th>
+  <td class="" data-parser="textin" data-label="TextIn" aria-label="TextIn accuracy 10.0%, overconfidence 83.0%, 100 questions"><strong>0.10</strong><span class="cell-percent">10.0%</span><span class="cell-n">n = 100</span></td><td class="" data-parser="md_mathpix" data-label="Mathpix" aria-label="Mathpix (md_mathpix) accuracy 12.0%, overconfidence 79.0%, 100 questions"><strong>0.12</strong><span class="cell-percent">12.0%</span><span class="cell-n">n = 100</span></td><td class="winner" data-parser="md_marker" data-label="Marker" aria-label="Marker (md_marker) accuracy 12.0%, overconfidence 79.0%, 100 questions"><strong>0.12</strong><span class="cell-percent">12.0%</span><span class="cell-n">n = 100</span></td><td class="" data-parser="Reducto" data-label="Reducto" aria-label="Reducto accuracy 11.0%, overconfidence 82.0%, 100 questions"><strong>0.11</strong><span class="cell-percent">11.0%</span><span class="cell-n">n = 100</span></td><td class="" data-parser="own tool" data-label="Internal tool" aria-label="Internal tool accuracy 9.0%, overconfidence 81.0%, 100 questions"><strong>0.09</strong><span class="cell-percent">9.0%</span><span class="cell-n">n = 100</span></td>
+</tr><tr data-doc-search="ihealth_bg5 ihealth bg5 blood glucose monitor manual">
+  <th scope="row"><a href="./datasets/ihealth_bg5.html"><span>iHealth BG5 blood glucose monitor manual</span><code>ihealth_bg5</code></a><small>Winner · TextIn</small></th>
+  <td class="winner" data-parser="textin" data-label="TextIn" aria-label="TextIn accuracy 29.0%, overconfidence 62.0%, 100 questions"><strong>0.29</strong><span class="cell-percent">29.0%</span><span class="cell-n">n = 100</span></td><td class="" data-parser="md_mathpix" data-label="Mathpix" aria-label="Mathpix (md_mathpix) accuracy 25.0%, overconfidence 67.0%, 100 questions"><strong>0.25</strong><span class="cell-percent">25.0%</span><span class="cell-n">n = 100</span></td><td class="" data-parser="md_marker" data-label="Marker" aria-label="Marker (md_marker) accuracy 24.0%, overconfidence 69.0%, 100 questions"><strong>0.24</strong><span class="cell-percent">24.0%</span><span class="cell-n">n = 100</span></td><td class="" data-parser="Reducto" data-label="Reducto" aria-label="Reducto accuracy 24.0%, overconfidence 72.0%, 100 questions"><strong>0.24</strong><span class="cell-percent">24.0%</span><span class="cell-n">n = 100</span></td><td class="" data-parser="own tool" data-label="Internal tool" aria-label="Internal tool accuracy 25.0%, overconfidence 70.0%, 100 questions"><strong>0.25</strong><span class="cell-percent">25.0%</span><span class="cell-n">n = 100</span></td>
+</tr><tr data-doc-search="zt4200s_ego_zero-turn-riding-mower_version-a ego zt4200s zero-turn riding mower manual">
+  <th scope="row"><a href="./datasets/zt4200s_ego_zero-turn-riding-mower_version-a.html"><span>EGO ZT4200S zero-turn riding mower manual</span><code>zt4200s_ego_zero-turn-riding-mower_version-a</code></a><small>Winner · TextIn</small></th>
+  <td class="winner" data-parser="textin" data-label="TextIn" aria-label="TextIn accuracy 79.0%, overconfidence 21.0%, 100 questions"><strong>0.79</strong><span class="cell-percent">79.0%</span><span class="cell-n">n = 100</span></td><td class="" data-parser="md_mathpix" data-label="Mathpix" aria-label="Mathpix (md_mathpix) accuracy 77.0%, overconfidence 22.0%, 100 questions"><strong>0.77</strong><span class="cell-percent">77.0%</span><span class="cell-n">n = 100</span></td><td class="" data-parser="md_marker" data-label="Marker" aria-label="Marker (md_marker) accuracy 78.0%, overconfidence 20.0%, 100 questions"><strong>0.78</strong><span class="cell-percent">78.0%</span><span class="cell-n">n = 100</span></td><td class="" data-parser="Reducto" data-label="Reducto" aria-label="Reducto accuracy 69.0%, overconfidence 28.0%, 100 questions"><strong>0.69</strong><span class="cell-percent">69.0%</span><span class="cell-n">n = 100</span></td><td class="" data-parser="own tool" data-label="Internal tool" aria-label="Internal tool accuracy 16.0%, overconfidence 42.0%, 100 questions"><strong>0.16</strong><span class="cell-percent">16.0%</span><span class="cell-n">n = 100</span></td>
+</tr></tbody>
+</table>
+</div>
+<p class="table-note">Winner cells are highlighted in seal red. Accuracy is the pass rate at the 0.75 threshold. Overconfidence details are available on each document page.</p>
+  </section>
+
+  <section class="section editorial-wrap two-col" id="methodology" aria-labelledby="method-title">
+    <div><p class="kicker">03 · Provenance</p><h2 id="method-title">Methodology &amp; grading</h2></div>
+    <div class="prose"><p>Each parser output is chunked at <strong>1,000 tokens</strong> with <strong>200-token overlap</strong>. BM25 retrieves the <strong>top 5</strong> chunks per question. An answer model (<code>gpt-4.1</code>) responds only from retrieved evidence, then a rubric judge (<code>o3-mini</code>) assigns an evidence-based semantic score.</p><p>The published score combines <strong>LLM-judged semantic scoring</strong> with deterministic fast rules. Exact matches pass directly. Numeric answers allow ±2% or <code>1e-6</code> absolute tolerance, and fuzzy matching passes at ≥90. Accuracy is the share of scores ≥<strong>0.75</strong>. Overconfidence is a wrong assertion where the prediction is not <code>NOT_FOUND</code>.</p><p class="limitations"><strong>Limitations.</strong> The run reflects parser versions available in August 2025. LLM-as-a-judge introduces variance even with evidence-only prompts, and the nine-document mix is weighted toward product manuals, integration material, and technical diagrams.</p></div>
+  </section>
+
+  <section class="section editorial-wrap" id="datasets" aria-labelledby="datasets-title">
+    <div class="section-heading"><div><p class="kicker">04 · Source index</p><h2 id="datasets-title">Document &amp; artifact index</h2></div><div class="field compact-field"><label for="dataset-search">Filter datasets</label><input id="dataset-search" type="search" placeholder="Search documents" autocomplete="off"/></div></div>
+    <div class="dataset-grid" id="dataset-grid"><article class="dataset-card" data-dataset-search="ego stx4500 string trimmer manual 23-0323_ego_stx4500_stx4500-fc_stringtrimmer_manual_en">
+  <div class="dataset-card-top"><span class="eyebrow">Dataset</span><span class="mono">100 questions</span></div>
+  <h3>EGO STX4500 string trimmer manual</h3>
+  <code class="doc-id">23-0323_ego_stx4500_stx4500-fc_stringtrimmer_manual_en</code>
+  <div class="dataset-actions"><a href="./datasets/23-0323_ego_stx4500_stx4500-fc_stringtrimmer_manual_en.html">View results</a><a href="./pdfs/23-0323_ego_stx4500_stx4500-fc_stringtrimmer_manual_en.pdf">PDF</a><a href="./questions/23-0323_ego_stx4500_stx4500-fc_stringtrimmer_manual_en.jsonl">Questions</a></div>
+</article><article class="dataset-card" data-dataset-search="feier product manual feier">
+  <div class="dataset-card-top"><span class="eyebrow">Dataset</span><span class="mono">100 questions</span></div>
+  <h3>FEIER product manual</h3>
+  <code class="doc-id">FEIER</code>
+  <div class="dataset-actions"><a href="./datasets/FEIER.html">View results</a><a href="./pdfs/FEIER.pdf">PDF</a><a href="./questions/FEIER.jsonl">Questions</a></div>
+</article><article class="dataset-card" data-dataset-search="hanwha integration guide hanwha_integration_guide">
+  <div class="dataset-card-top"><span class="eyebrow">Dataset</span><span class="mono">100 questions</span></div>
+  <h3>Hanwha integration guide</h3>
+  <code class="doc-id">Hanwha_Integration_Guide</code>
+  <div class="dataset-actions"><a href="./datasets/Hanwha_Integration_Guide.html">View results</a><a href="./pdfs/Hanwha_Integration_Guide.pdf">PDF</a><a href="./questions/Hanwha_Integration_Guide.jsonl">Questions</a></div>
+</article><article class="dataset-card" data-dataset-search="ego snow-shovel attachment explosion diagram ssa1200_ego_snow-shovel-attachment_22-0519_explosion-diagram_version-a">
+  <div class="dataset-card-top"><span class="eyebrow">Dataset</span><span class="mono">100 questions</span></div>
+  <h3>EGO snow-shovel attachment explosion diagram</h3>
+  <code class="doc-id">SSA1200_EGO_SNOW-SHOVEL-ATTACHMENT_22-0519_EXPLOSION-DIAGRAM_VERSION-A</code>
+  <div class="dataset-actions"><a href="./datasets/SSA1200_EGO_SNOW-SHOVEL-ATTACHMENT_22-0519_EXPLOSION-DIAGRAM_VERSION-A.html">View results</a><a href="./pdfs/SSA1200_EGO_SNOW-SHOVEL-ATTACHMENT_22-0519_EXPLOSION-DIAGRAM_VERSION-A.pdf">PDF</a><a href="./questions/SSA1200_EGO_SNOW-SHOVEL-ATTACHMENT_22-0519_EXPLOSION-DIAGRAM_VERSION-A.jsonl">Questions</a></div>
+</article><article class="dataset-card" data-dataset-search="tp-mvd8mv2 technical manual tp-mvd8mv2-rotated">
+  <div class="dataset-card-top"><span class="eyebrow">Dataset</span><span class="mono">100 questions</span></div>
+  <h3>TP-MVD8MV2 technical manual</h3>
+  <code class="doc-id">TP-MVD8MV2-rotated</code>
+  <div class="dataset-actions"><a href="./datasets/TP-MVD8MV2-rotated.html">View results</a><a href="./pdfs/TP-MVD8MV2-rotated.pdf">PDF</a><a href="./questions/TP-MVD8MV2-rotated.jsonl">Questions</a></div>
+</article><article class="dataset-card" data-dataset-search="ego accessory compatibility matrix ego_accessory_compatibility_matrix">
+  <div class="dataset-card-top"><span class="eyebrow">Dataset</span><span class="mono">100 questions</span></div>
+  <h3>EGO accessory compatibility matrix</h3>
+  <code class="doc-id">ego_accessory_compatibility_matrix</code>
+  <div class="dataset-actions"><a href="./datasets/ego_accessory_compatibility_matrix.html">View results</a><a href="./pdfs/ego_accessory_compatibility_matrix.pdf">PDF</a><a href="./questions/ego_accessory_compatibility_matrix.jsonl">Questions</a></div>
+</article><article class="dataset-card" data-dataset-search="feier start 100 manual feier_start_100_manual">
+  <div class="dataset-card-top"><span class="eyebrow">Dataset</span><span class="mono">100 questions</span></div>
+  <h3>FEIER Start 100 manual</h3>
+  <code class="doc-id">feier_start_100_manual</code>
+  <div class="dataset-actions"><a href="./datasets/feier_start_100_manual.html">View results</a><a href="./pdfs/feier_start_100_manual.pdf">PDF</a><a href="./questions/feier_start_100_manual.jsonl">Questions</a></div>
+</article><article class="dataset-card" data-dataset-search="ihealth bg5 blood glucose monitor manual ihealth_bg5">
+  <div class="dataset-card-top"><span class="eyebrow">Dataset</span><span class="mono">100 questions</span></div>
+  <h3>iHealth BG5 blood glucose monitor manual</h3>
+  <code class="doc-id">ihealth_bg5</code>
+  <div class="dataset-actions"><a href="./datasets/ihealth_bg5.html">View results</a><a href="./pdfs/ihealth_bg5.pdf">PDF</a><a href="./questions/ihealth_bg5.jsonl">Questions</a></div>
+</article><article class="dataset-card" data-dataset-search="ego zt4200s zero-turn riding mower manual zt4200s_ego_zero-turn-riding-mower_version-a">
+  <div class="dataset-card-top"><span class="eyebrow">Dataset</span><span class="mono">100 questions</span></div>
+  <h3>EGO ZT4200S zero-turn riding mower manual</h3>
+  <code class="doc-id">zt4200s_ego_zero-turn-riding-mower_version-a</code>
+  <div class="dataset-actions"><a href="./datasets/zt4200s_ego_zero-turn-riding-mower_version-a.html">View results</a><a href="./pdfs/zt4200s_ego_zero-turn-riding-mower_version-a.pdf">PDF</a><a href="./questions/zt4200s_ego_zero-turn-riding-mower_version-a.jsonl">Questions</a></div>
+</article></div>
   </section>
 </main>
-
 <footer class="site-footer">
-  &copy; 2025 Xiaoxiao · <a href="./pdfs/evaluation-report.pdf">Report PDF</a>
+  <div class="footer-inner">
+    <span>Prepared for reproducible document AI research.</span>
+    <a href="./index.html">Return to benchmark</a>
+  </div>
 </footer>
-</body></html>
+<script defer src="./assets/app.js"></script>
+</body>
+</html>
