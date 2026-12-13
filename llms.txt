@@ -1,0 +1,17 @@
+# PDF to Markdown Evaluation
+> Reproducible benchmarks compare PDF-to-Markdown parsers using structural review and retrieval question answering.
+
+## Entry points
+- `eval_pdfmd_rubric.py` runs the automated retrieval-QA evaluation.
+- `docs/index.html` is the GitHub Pages report site.
+- `runs_rubric/` stores per-question and summary CSV outputs.
+- `questions/` stores question indexes and `report/` holds report sources.
+
+## Verified results
+The README records a reference run over 9 PDFs and 900 questions, with parser-level accuracy and overconfidence summaries.
+
+## Quickstart
+Prepare datasets under `docs/`, install the documented Python dependencies, and run `python eval_pdfmd_rubric.py` with the parser and threshold options described in README.
+
+## Related
+Author: https://zhouyixiaoxiao.com/ . Related repositories: https://github.com/zhouyi-xiaoxiao/tutorials.zhouyixiaoxiao.com and https://github.com/zhouyi-xiaoxiao/revision-notes-kit.

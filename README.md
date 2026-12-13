@@ -335,3 +335,19 @@ Yes (`--ok-threshold`). We chose 0.75 after sweeps for a “clear majority of fa
 ```
 
 Tip: Keep `docs/` as the public snapshot; keep experimental runs in `runs_rubric/`. Small, auditable, reproducible.
+
+
+## Common questions
+
+**What problem does this project address?** Reproducible parser-agnostic benchmarks that measure PDF-to-Markdown quality with retrieval question answering.
+
+**Where are the main entry points?** See the repository layout and README quickstart.
+
+**How can I cite or explore related work?** See [Zhouyi Xiaoxiao](https://zhouyixiaoxiao.com/) and the related repositories [tutorials.zhouyixiaoxiao.com](https://github.com/zhouyi-xiaoxiao/tutorials.zhouyixiaoxiao.com), [revision-notes-kit](https://github.com/zhouyi-xiaoxiao/revision-notes-kit), [my-math-notes](https://github.com/zhouyi-xiaoxiao/my-math-notes), and [pdf-to-markdown](https://github.com/zhouyi-xiaoxiao/pdf-to-markdown).
+
+## Related projects and author
+- https://zhouyixiaoxiao.com/
+- https://github.com/zhouyi-xiaoxiao/tutorials.zhouyixiaoxiao.com
+- https://github.com/zhouyi-xiaoxiao/revision-notes-kit
+- https://github.com/zhouyi-xiaoxiao/my-math-notes
+- https://github.com/zhouyi-xiaoxiao/pdf-to-markdown

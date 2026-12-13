@@ -1,0 +1,7 @@
+# PDF to Markdown Evaluation
+> Published report site for parser-agnostic PDF-to-Markdown benchmarks and retrieval-QA results.
+
+- Home: https://zhouyi-xiaoxiao.github.io/pdf-to-markdown/
+- Repository: https://github.com/zhouyi-xiaoxiao/pdf-to-markdown
+- Sitemap: https://zhouyi-xiaoxiao.github.io/pdf-to-markdown/sitemap.xml
+- Author: https://zhouyixiaoxiao.com/
